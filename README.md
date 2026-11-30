@@ -1,21 +1,23 @@
 # Water-Quality-Classification-Using-PySpark
 A Big Data and Machine Learning project using PySpark and Apache Spark MLlib to classify water samples as safe or unsafe using a Decision Tree Classifier.
 
+An end-to-end Big Data and Machine Learning project that analyses water quality measurements, classifies water samples as Safe or Unsafe using Apache Spark MLlib, and presents the findings through an interactive analytics dashboard.
+
 ## Project Overview
 
-Water Quality Classification is a Big Data and Machine Learning project that predicts whether a water sample is safe or unsafe for drinking based on its physical and chemical properties.
+Water quality assessment involves analysing multiple physical and chemical parameters to understand whether a water sample is potable. This project uses **Apache Spark and PySpark** to preprocess water quality data and build a Decision Tree classification model.
 
-This project uses **Apache Spark and PySpark** for data processing and **Spark MLlib** to build a Decision Tree classification model. The dataset contains 3,276 water samples with nine input features and one target variable, Potability.
+An interactive dashboard was also developed to explore the dataset, understand patterns between Safe and Unsafe samples, identify missing values and outliers, and visualize the recorded machine learning model results.
 
-## Objectives
+## Project Objectives
 
-- Analyse the Water Potability dataset.
-- Identify and handle missing values.
-- Perform data preprocessing using PySpark.
-- Apply machine learning classification using Decision Tree.
-- Predict whether water samples are safe or unsafe.
+- Explore and analyse water quality measurements.
+- Handle missing values using mean imputation.
+- Process data using PySpark.
+- Build a Decision Tree classification model using Spark MLlib.
 - Evaluate model performance using accuracy and a confusion matrix.
-- Identify important features influencing predictions.
+- Identify important features influencing model predictions.
+- Develop an interactive dashboard for data exploration and result visualization.
 
 ## Technologies Used
 
@@ -25,105 +27,144 @@ This project uses **Apache Spark and PySpark** for data processing and **Spark M
 - Spark MLlib
 - Pandas
 - Matplotlib
+- HTML, CSS and JavaScript
+- Plotly.js
 
 ## Dataset Description
 
-The Water Potability dataset contains **3,276 records and 10 columns**.
-
-### Input Features
+The Water Potability dataset contains **3,276 water samples and 10 columns**, including nine water quality measurements and one target variable.
 
 | Feature | Description |
 |---|---|
-| pH | Measures acidity or alkalinity |
-| Hardness | Measures mineral hardness |
+| pH | Acidity or alkalinity of water |
+| Hardness | Water hardness |
 | Solids | Total dissolved solids |
 | Chloramines | Chloramine concentration |
 | Sulfate | Sulfate concentration |
 | Conductivity | Electrical conductivity |
-| Organic Carbon | Organic carbon content |
-| Trihalomethanes | Disinfection by-products |
-| Turbidity | Measures water clarity |
+| Organic_carbon | Organic carbon concentration |
+| Trihalomethanes | Trihalomethane concentration |
+| Turbidity | Water clarity measurement |
+| Potability | Target variable |
 
-### Target Variable
+**Target variable:**
+- 0 – Unsafe
+- 1 – Safe
 
-**Potability**
-- `0` – Unsafe Water
-- `1` – Safe Water
+**Dataset distribution:**
+- Unsafe samples: 1,998 (60.99%)
+- Safe samples: 1,278 (39.01%)
 
 ## Project Workflow
 
-1. **Dataset Loading:** Loaded the CSV dataset using PySpark.
-2. **Data Exploration:** Examined the dataset structure, features and missing values.
+1. **Data Loading:** Loaded the CSV dataset using PySpark.
+2. **Data Exploration:** Examined the schema, records, class distribution and missing values.
 3. **Data Preprocessing:** Identified missing values in pH, Sulfate and Trihalomethanes.
-4. **Missing Value Handling:** Applied mean imputation using Spark MLlib's Imputer, fitted on training data only.
-5. **Train-Test Split:** Divided the dataset into 80% training data and 20% testing data.
-6. **Feature Assembly:** Used VectorAssembler to combine input features into a feature vector.
-7. **Model Training:** Built a Decision Tree Classifier using Spark MLlib.
+4. **Missing Value Handling:** Applied mean imputation using PySpark Imputer, fitted only on the training data.
+5. **Data Splitting:** Divided the dataset into 80% training and 20% testing data using random seed 42.
+6. **Feature Engineering:** Used VectorAssembler to combine input features into a feature vector.
+7. **Model Training:** Trained a Decision Tree Classifier using Spark MLlib.
 8. **Model Evaluation:** Evaluated predictions using accuracy and a confusion matrix.
-9. **Feature Analysis:** Examined feature importance to understand the contribution of individual features.
+9. **Visualization:** Created charts and an interactive dashboard to present analytical findings.
 
-## Machine Learning Algorithm
+## Machine Learning Model
 
-### Decision Tree Classifier
+**Algorithm:** Decision Tree Classifier
 
-A supervised machine learning algorithm used to classify water samples into safe and unsafe categories.
+Configuration:
+- Maximum depth: 5
+- Random seed: 42
+- Input features: 9
+- Training records: 2,675
+- Testing records: 601
+- Tree depth: 5
+- Number of nodes: 43
 
-**Model Configuration:**
-- Algorithm: Decision Tree Classifier
-- Maximum Depth: 5
-- Random Seed: 42
-- Input Features: 9
+### Model Performance
 
-## Results and Performance
-
-The Decision Tree model achieved the following result:
-
-**Model Accuracy: 63.56%**
+| Metric | Result |
+|---|---:|
+| Test Accuracy | 63.56% |
+| Majority-Class Baseline | 60.57% |
+| Unsafe Recall | 94.5% |
+| Safe Recall | 16.0% |
 
 ### Confusion Matrix
 
-| Actual / Predicted | Unsafe (0) | Safe (1) |
+| Actual / Predicted | Unsafe | Safe |
 |---|---:|---:|
-| Unsafe (0) | 344 | 20 |
-| Safe (1) | 199 | 38 |
+| Unsafe | 344 | 20 |
+| Safe | 199 | 38 |
 
-### Feature Importance
+The model identifies most Unsafe samples but has difficulty identifying Safe samples. Its accuracy is only about three percentage points above the majority-class baseline, so it should be considered a baseline model rather than a production-ready water safety assessment system.
 
-The most influential features identified by the trained model were:
+## Interactive Analytics Dashboard
 
-1. Sulfate – 0.2866
-2. pH – 0.2233
-3. Hardness – 0.2142
-4. Solids – 0.1245
+An interactive dashboard was developed using HTML, CSS, JavaScript and Plotly.js.
 
-Sulfate had the highest feature importance, followed by pH and Hardness.
+### 1. Data Explorer
 
-### Key Observation
+Provides interactive exploration of the water quality dataset.
 
-The model performed better than an always-unsafe prediction baseline, but its ability to identify safe water samples was limited. Further improvements are required before considering real-world use.
+**Interactive Filters:**
+- Potability: All, Safe and Unsafe
+- pH Range: Within 6.5–8.5, acidic, alkaline and missing
+- Turbidity: 5 NTU or below and above 5 NTU
+- Data Completeness: Complete records, missing values and feature-specific missing values
 
-## Project Outcomes
+**Key Performance Indicators:**
+- Filtered Samples
+- Safe Water Share
+- Records with Missing Values
+- Mean pH
 
-- Processed 3,276 water quality records using PySpark.
-- Handled missing numerical values using mean imputation.
-- Implemented a machine learning classification pipeline using Spark MLlib.
-- Achieved 63.56% testing accuracy.
-- Analysed classification performance through a confusion matrix.
-- Identified important features influencing model predictions.
+**Visualizations:**
+- Potability Distribution
+- Feature Distribution by Class
+- Class Separation by Feature
+- Missing Values by Feature
+
+**Additional Analysis:**
+- Dynamic insights based on selected filters
+- Outlier Review List showing the top 15 most extreme readings
+
+### 2. Model Results
+
+Displays the recorded results of the PySpark Decision Tree model.
+
+**Key Metrics:**
+- Test Accuracy
+- Majority-Class Baseline
+- Safe-Class Recall
+- Decision Tree Depth and Node Count
+
+**Visualizations:**
+- Confusion Matrix
+- Feature Importance
+- Class-wise Precision, Recall and F1-score
+- Accuracy versus Baseline
+
+The model results are based on the recorded PySpark test run and remain independent of the Data Explorer filters.
+
+## Key Findings
+
+- The dataset contains more Unsafe samples than Safe samples.
+- Missing values are mainly present in Sulfate, pH and Trihalomethanes.
+- Sulfate, pH and Hardness are the top three features by Decision Tree importance.
+- The model achieves 63.56% test accuracy.
+- Safe-class recall is low, indicating scope for further model improvement.
 
 ## Future Enhancements
 
 - Experiment with Random Forest and other classification algorithms.
 - Perform hyperparameter tuning and cross-validation.
-- Apply techniques to handle class imbalance.
-- Use larger and more diverse water quality datasets.
-- Develop a real-time water quality monitoring system.
-- Integrate an interactive dashboard for data visualization.
+- Explore techniques to address class imbalance.
+- Improve Safe-class recall and overall model performance.
+- Extend the project to larger water quality datasets.
+- Explore real-time water quality monitoring and prediction.
 
 ## Conclusion
 
-This project demonstrates the use of Apache Spark, PySpark and Machine Learning for water quality classification. It provides an end-to-end workflow covering data preprocessing, model training, prediction and evaluation.
+This project demonstrates an end-to-end Big Data and Machine Learning workflow using PySpark, from data preprocessing and model training to evaluation and interactive visualization.
 
-The results establish a baseline for further experimentation and improvement in water quality prediction.
-**Domain:** Big Data / Cluster Computing  
-
+The interactive dashboard makes it easier to explore water quality patterns and understand model performance. The current Decision Tree is a baseline model, and further improvements are needed before it could be considered for practical water safety applications.
