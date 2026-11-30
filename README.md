@@ -126,5 +126,4 @@ This project demonstrates the use of Apache Spark, PySpark and Machine Learning 
 
 The results establish a baseline for further experimentation and improvement in water quality prediction.
 **Domain:** Big Data / Cluster Computing  
-**Author:** Pamidi Lakshmi Geethika  
-**University:** Lovely Professional University
+
